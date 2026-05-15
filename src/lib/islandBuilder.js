@@ -38,6 +38,7 @@ function indexToColor(i) {
 }
 
 export function floodFillFromFace(startFace, positions, normals, faceCount, thresholdDeg) {
+  if (startFace < 0 || startFace >= faceCount) return []
   const adj = buildAdjacency(positions, faceCount)
   const visited = new Set([startFace])
   const queue = [startFace]

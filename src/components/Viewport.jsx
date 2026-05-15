@@ -100,6 +100,7 @@ const Viewport = forwardRef(function Viewport(
     if (sceneRef.current.meshObj) {
       scene.remove(sceneRef.current.meshObj)
       sceneRef.current.meshObj.geometry.dispose()
+      sceneRef.current.meshObj.material.dispose()
     }
 
     const geometry = new THREE.BufferGeometry()

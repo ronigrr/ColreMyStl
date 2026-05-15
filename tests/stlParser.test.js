@@ -28,6 +28,7 @@ describe('parseSTL', () => {
     expect(result.normals.length).toBe(3)
     expect(result.positions[0]).toBeCloseTo(0)
     expect(result.positions[3]).toBeCloseTo(1)
+    expect(result.normals[2]).toBeCloseTo(1)  // normal z-component for [0,0,1]
   })
 
   it('parses a two-triangle binary STL', () => {
@@ -55,5 +56,22 @@ endsolid test`
     const result = parseSTL(buf)
     expect(result.faceCount).toBe(1)
     expect(result.positions[3]).toBeCloseTo(1)
+    expect(result.normals[2]).toBeCloseTo(1)
+  })
+
+  it('correctly parses a binary STL whose header starts with "solid"', () => {
+    const buf = makeBinarySTL([{ normal: [0,0,1], verts: [[0,0,0],[1,0,0],[0,1,0]] }])
+    const u8 = new Uint8Array(buf)
+    // Overwrite header bytes with "solid " prefix (simulates Materialise Magics output)
+    const headerBytes = new TextEncoder().encode('solid exported by tool')
+    u8.set(headerBytes, 0)
+    const result = parseSTL(buf)
+    expect(result.faceCount).toBe(1)
+    expect(result.positions.length).toBe(9)
+  })
+
+  it('throws for a buffer smaller than 84 bytes', () => {
+    const tiny = new ArrayBuffer(10)
+    expect(() => parseSTL(tiny)).toThrow('too small')
   })
 })

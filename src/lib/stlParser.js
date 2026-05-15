@@ -1,4 +1,12 @@
 export function parseSTL(buffer) {
+  if (buffer.byteLength < 84) {
+    throw new Error('File is too small to be a valid STL.')
+  }
+  const claimedFaceCount = new DataView(buffer).getUint32(80, true)
+  const expectedBinarySize = 84 + claimedFaceCount * 50
+  if (buffer.byteLength === expectedBinarySize) {
+    return parseBinary(buffer)
+  }
   const header = new TextDecoder().decode(new Uint8Array(buffer, 0, 80))
   return header.trimStart().startsWith('solid')
     ? parseASCII(buffer)

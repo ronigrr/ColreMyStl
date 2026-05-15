@@ -2,11 +2,16 @@ import { useState, useRef } from 'react'
 import { useRegions } from './context/RegionContext.jsx'
 import { parseSTL } from './lib/stlParser.js'
 import Viewport from './components/Viewport.jsx'
+import RegionPanel from './components/RegionPanel.jsx'
+import Toolbar from './components/Toolbar.jsx'
 import './styles/app.css'
 
 export default function App() {
   const [mesh, setMesh] = useState(null)
-  const { dispatch } = useRegions()
+  const [mode, setMode] = useState('view')
+  const [angleThreshold, setAngleThreshold] = useState(30)
+  const [activeRegionId, setActiveRegionId] = useState(null)
+  const { state, dispatch } = useRegions()
   const fileInputRef = useRef(null)
   const viewportRef = useRef(null)
 
@@ -17,6 +22,12 @@ export default function App() {
     const parsed = parseSTL(buffer)
     dispatch({ type: 'INIT', totalFaces: parsed.faceCount })
     setMesh(parsed)
+    setMode('view')
+    setActiveRegionId(null)
+  }
+
+  function handleFacePainted(regionId, faceIndices) {
+    dispatch({ type: 'ASSIGN_FACES', id: regionId, faceIndices })
   }
 
   return (
@@ -34,16 +45,29 @@ export default function App() {
           <Viewport
             ref={viewportRef}
             mesh={mesh}
-            mode="view"
-            angleThreshold={30}
-            activeRegionId={null}
-            onFacePainted={() => {}}
+            mode={mode}
+            angleThreshold={angleThreshold}
+            activeRegionId={activeRegionId}
+            onFacePainted={handleFacePainted}
           />
         </div>
         <aside className="sidebar">
-          <p style={{ color: '#555', fontSize: 13, textAlign: 'center', marginTop: 40 }}>
-            {mesh ? `${mesh.faceCount.toLocaleString()} faces loaded` : 'Upload an STL file to begin'}
-          </p>
+          {mesh ? (
+            <>
+              <Toolbar
+                mode={mode} setMode={setMode}
+                angleThreshold={angleThreshold} setAngleThreshold={setAngleThreshold}
+                activeRegionId={activeRegionId} setActiveRegionId={setActiveRegionId}
+                regions={state.regions}
+                onAutoDetect={() => {}}
+                detecting={false}
+              />
+              <hr style={{ border: 'none', borderTop: '1px solid #333' }} />
+              <RegionPanel activeRegionId={activeRegionId} setActiveRegionId={setActiveRegionId} />
+            </>
+          ) : (
+            <p style={{ color: '#555', fontSize: 13, textAlign: 'center', marginTop: 40 }}>Upload an STL file to begin</p>
+          )}
         </aside>
       </main>
     </div>

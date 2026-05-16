@@ -39,3 +39,4 @@ button.small { padding: 3px 8px; font-size: 12px; }
 .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 button.primary { background: #0070f3; border-color: #0070f3; }
 button.primary:hover { background: #0060d3; }
+.modal-label { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 0.5px; }

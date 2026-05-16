@@ -15,9 +15,9 @@ export function captureCanvasBase64(canvas) {
   return canvas.toDataURL('image/png').replace(/^data:image\/png;base64,/, '')
 }
 
-export async function segmentWithGemini({ apiKey, normalImageBase64, islandImageBase64 }) {
+export async function segmentWithGemini({ apiKey, model: modelName = 'gemini-1.5-flash', normalImageBase64, islandImageBase64 }) {
   const genAI = new GoogleGenerativeAI(apiKey)
-  const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' })
+  const model = genAI.getGenerativeModel({ model: modelName })
 
   const prompt = `You are analyzing a 3D model. I'm providing two images:
 1. A normal shaded render of the model

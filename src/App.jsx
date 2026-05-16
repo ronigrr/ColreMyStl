@@ -7,7 +7,7 @@ import { exportThreeMF } from './lib/threeMFExporter.js'
 import Viewport from './components/Viewport.jsx'
 import RegionPanel from './components/RegionPanel.jsx'
 import Toolbar from './components/Toolbar.jsx'
-import SettingsModal, { getStoredApiKey } from './components/SettingsModal.jsx'
+import SettingsModal, { getStoredApiKey, getStoredModel } from './components/SettingsModal.jsx'
 import './styles/app.css'
 import { PALETTE } from './lib/palette.js'
 
@@ -75,7 +75,7 @@ export default function App() {
       const normalB64 = captureCanvasBase64(screenshots.normalCanvas)
       const islandB64 = captureCanvasBase64(screenshots.islandCanvas)
 
-      const colorMap = await segmentWithGemini({ apiKey, normalImageBase64: normalB64, islandImageBase64: islandB64 })
+      const colorMap = await segmentWithGemini({ apiKey, model: getStoredModel(), normalImageBase64: normalB64, islandImageBase64: islandB64 })
       if (!colorMap) throw new Error('Gemini returned an unreadable response. Try again or add regions manually.')
 
       dispatch({ type: 'INIT', totalFaces: mesh.faceCount })

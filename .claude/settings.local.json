@@ -23,7 +23,10 @@
       "PowerShell(cd \"C:\\\\Users\\\\roni4\\\\Desktop\\\\ColreMyStl\"; git log --oneline; echo \"---\"; Get-ChildItem -Recurse -File | Where-Object { $_.FullName -notmatch 'node_modules|\\\\.git' } | Select-Object -ExpandProperty FullName)",
       "Bash(git *)",
       "Bash(node *)",
-      "Bash(echo \"BUILD_EXIT:$?\")"
+      "Bash(echo \"BUILD_EXIT:$?\")",
+      "Skill(superpowers:finishing-a-development-branch)",
+      "Bash(gh auth *)",
+      "Bash(gh repo *)"
     ]
   }
 }

@@ -42,8 +42,9 @@ export function floodFillFromFace(startFace, positions, normals, faceCount, thre
   const adj = buildAdjacency(positions, faceCount)
   const visited = new Set([startFace])
   const queue = [startFace]
-  while (queue.length > 0) {
-    const f = queue.shift()
+  let head = 0
+  while (head < queue.length) {
+    const f = queue[head++]
     for (const nb of adj[f]) {
       if (!visited.has(nb) && angleBetween(normals, f, nb) <= thresholdDeg) {
         visited.add(nb)
@@ -62,9 +63,10 @@ export function buildIslands(positions, normals, faceCount, thresholdDeg) {
     if (assigned[start]) continue
     const faceIndices = []
     const queue = [start]
+    let head = 0
     assigned[start] = 1
-    while (queue.length > 0) {
-      const f = queue.shift()
+    while (head < queue.length) {
+      const f = queue[head++]
       faceIndices.push(f)
       for (const nb of adj[f]) {
         if (!assigned[nb] && angleBetween(normals, f, nb) <= thresholdDeg) {

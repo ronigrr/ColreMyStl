@@ -56,6 +56,13 @@ describe('regionReducer', () => {
     expect(s3.regions[0].faceIndices.has(0)).toBe(true)
   })
 
+  it('MERGE_REGIONS with missing sourceId returns state unchanged', () => {
+    const r1 = createRegion('body', '#ff0000', new Set([0, 1]))
+    const s1 = regionReducer(initial, { type: 'ADD_REGION', region: r1 })
+    const s2 = regionReducer(s1, { type: 'MERGE_REGIONS', targetId: r1.id, sourceId: 'nonexistent-id' })
+    expect(s2).toBe(s1)
+  })
+
   it('INIT resets regions and sets totalFaces', () => {
     const region = createRegion('body', '#ff0000', new Set([0]))
     const s1 = regionReducer(initial, { type: 'ADD_REGION', region })

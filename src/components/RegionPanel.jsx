@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useRegions, createRegion } from '../context/RegionContext.jsx'
-
-const PALETTE = ['#e74c3c','#3498db','#2ecc71','#f1c40f','#9b59b6','#e67e22','#1abc9c','#e91e63']
+import { PALETTE } from '../lib/palette.js'
 
 export default function RegionPanel({ activeRegionId, setActiveRegionId }) {
   const { state, dispatch } = useRegions()

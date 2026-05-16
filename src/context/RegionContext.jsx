@@ -50,6 +50,7 @@ export function regionReducer(state, action) {
 
     case 'MERGE_REGIONS': {
       const source = state.regions.find(r => r.id === action.sourceId)
+      if (!source) return state
       return {
         ...state,
         regions: state.regions
@@ -76,5 +77,7 @@ export function RegionProvider({ children }) {
 }
 
 export function useRegions() {
-  return useContext(RegionContext)
+  const ctx = useContext(RegionContext)
+  if (!ctx) throw new Error('useRegions must be used inside RegionProvider')
+  return ctx
 }

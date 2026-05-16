@@ -9,8 +9,7 @@ import RegionPanel from './components/RegionPanel.jsx'
 import Toolbar from './components/Toolbar.jsx'
 import SettingsModal, { getStoredApiKey } from './components/SettingsModal.jsx'
 import './styles/app.css'
-
-const PALETTE = ['#e74c3c','#3498db','#2ecc71','#f1c40f','#9b59b6','#e67e22','#1abc9c','#e91e63']
+import { PALETTE } from './lib/palette.js'
 
 export default function App() {
   const [mesh, setMesh] = useState(null)
@@ -64,10 +63,11 @@ export default function App() {
       const smallFaces = allIslands
         .filter(i => i.faceIndices.length < minFaces)
         .flatMap(i => i.faceIndices)
-      if (large.length > 0 && smallFaces.length > 0) {
-        large[0].faceIndices.push(...smallFaces)
-      }
-      const islands = large.length > 0 ? large : allIslands
+      const islands = large.length > 0
+        ? large.map((isl, i) => i === 0 && smallFaces.length > 0
+            ? { ...isl, faceIndices: [...isl.faceIndices, ...smallFaces] }
+            : isl)
+        : allIslands
 
       const screenshots = viewportRef.current?.captureScreenshots(islands)
       if (!screenshots) throw new Error('Could not capture viewport screenshots.')
@@ -97,7 +97,11 @@ export default function App() {
 
   async function handleExport() {
     if (!mesh) return
-    await exportThreeMF(mesh, state.regions)
+    try {
+      await exportThreeMF(mesh, state.regions)
+    } catch (err) {
+      setError(`Export failed: ${err.message}`)
+    }
   }
 
   return (

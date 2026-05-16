@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Skill(babysitter:plugins)",
+      "Bash(babysitter plugin:list-installed *)",
+      "PowerShell(Get-Command *)",
+      "PowerShell(npm *)",
+      "PowerShell(npm install *)",
+      "Bash(cmd.exe /c \"echo %USERPROFILE%\")",
+      "Bash(wslpath -w /tmp/ecc)",
+      "Bash(node scripts/install-apply.js --profile full --dry-run)",
+      "Bash(node scripts/install-apply.js --profile full)",
+      "PowerShell(Test-Path *)",
+      "Skill(superpowers:brainstorming)",
+      "Skill(superpowers:writing-plans)",
+      "Skill(superpowers:subagent-driven-development)",
+      "PowerShell(cd \"C:\\\\Users\\\\roni4\\\\Desktop\\\\ColreMyStl\"; [System.Console]::InputEncoding = [System.Text.Encoding]::UTF8; $env:CI = \"true\"; npx create-vite@latest . --template react 2>&1)",
+      "PowerShell(cd \"C:\\\\Users\\\\roni4\\\\Desktop\\\\ColreMyStl\"; $env:npm_config_yes = \"true\"; npx create-vite@latest . --template react 2>&1)",
+      "PowerShell(New-Item *)",
+      "PowerShell(npm run *)",
+      "PowerShell(cd \"C:\\\\Users\\\\roni4\\\\Desktop\\\\ColreMyStl\"; git log --oneline; echo \"---\"; Get-ChildItem -Recurse -File | Where-Object { $_.FullName -notmatch 'node_modules|\\\\.git' } | Select-Object -ExpandProperty FullName)",
+      "Bash(git *)",
+      "Bash(node *)",
+      "Bash(echo \"BUILD_EXIT:$?\")"
+    ]
+  }
+}

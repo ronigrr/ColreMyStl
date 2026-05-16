@@ -26,7 +26,8 @@
       "Bash(echo \"BUILD_EXIT:$?\")",
       "Skill(superpowers:finishing-a-development-branch)",
       "Bash(gh auth *)",
-      "Bash(gh repo *)"
+      "Bash(gh repo *)",
+      "PowerShell(Get-Item *)"
     ]
   }
 }

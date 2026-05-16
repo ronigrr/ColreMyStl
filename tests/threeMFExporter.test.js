@@ -26,9 +26,11 @@ describe('buildThreeMFXML', () => {
     expect(xml).toMatch(/triangle[^>]*p1="1"/)
   })
 
-  it('outputs one vertex element per vertex (3 per face)', () => {
+  it('deduplicates shared vertices (4 unique verts for this 2-face mesh)', () => {
     const xml = buildThreeMFXML(mesh, regions)
-    expect((xml.match(/<vertex /g) ?? []).length).toBe(6)
+    // Face 0: (0,0,0),(1,0,0),(0,1,0)  Face 1: (1,0,0),(1,1,0),(0,1,0)
+    // Two shared verts → 4 unique, not 6
+    expect((xml.match(/<vertex /g) ?? []).length).toBe(4)
   })
 
   it('falls back to p1="0" for unassigned faces', () => {
